@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Bloom & Gift</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-bar">🚚 Free delivery above ₹999 | Same day delivery available</div>
+  <header id="header"></header>
+
+  <div class="page-banner">
+    <h1>Our Products</h1>
+    <p>Fresh flowers, sweet gifts and special combos</p>
+  </div>
+
+  <section class="light-bg">
+    <input type="text" id="searchBox" placeholder="🔍 Search flowers or gifts..." oninput="updateProducts()">
+
+    <div class="filters">
+      <button class="filter-btn active" data-category="all" onclick="filterProducts('all')">All</button>
+      <button class="filter-btn" data-category="flowers" onclick="filterProducts('flowers')">Flowers</button>
+      <button class="filter-btn" data-category="gifts" onclick="filterProducts('gifts')">Gifts</button>
+      <button class="filter-btn" data-category="combos" onclick="filterProducts('combos')">Combos</button>
+    </div>
+
+    <div class="product-grid" id="productList"></div>
+  </section>
+
+  <footer id="footer"></footer>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

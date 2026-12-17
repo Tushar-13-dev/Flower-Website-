@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | Bloom & Gift</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-bar">🚚 Free delivery above ₹999 | Same day delivery available</div>
+  <header id="header"></header>
+
+  <div class="page-banner">
+    <h1>Your Cart</h1>
+    <p>Review your items before checkout</p>
+  </div>
+
+  <section>
+    <div class="cart-layout">
+      <div class="cart-list" id="cartPage"></div>
+
+      <div class="summary" id="cartSummary">
+        <h3>Order Summary</h3>
+        <p>Subtotal: <b>₹<span id="subtotal">0</span></b></p>
+        <p>Delivery: <b id="delivery">₹0</b></p>
+        <hr>
+        <h3>Total: ₹<span id="total">0</span></h3>
+        <a href="checkout.html" class="btn full">Proceed to Checkout</a>
+        <a href="shop.html" class="btn btn-outline full">Continue Shopping</a>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

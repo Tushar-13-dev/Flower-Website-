@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Bloom & Gift</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-bar">🚚 Free delivery above ₹999 | Same day delivery available</div>
+  <header id="header"></header>
+
+  <div class="page-banner">
+    <h1>Checkout</h1>
+    <p>Enter delivery details and choose payment</p>
+  </div>
+
+  <section>
+    <!-- Checkout form -->
+    <div class="checkout-layout" id="checkoutBox">
+
+      <form class="checkout-form" onsubmit="placeOrder(event)">
+        <h3>1. Delivery Details</h3>
+        <input type="text" id="custName" placeholder="Full Name" required>
+        <input type="tel" id="custPhone" placeholder="Phone Number" required>
+        <textarea id="custAddress" rows="3" placeholder="Full Address" required></textarea>
+        <input type="text" placeholder="City" required>
+        <input type="text" placeholder="Pincode" required>
+        <label>Delivery Date</label>
+        <input type="date" required>
+
+        <h3>2. Payment Method</h3>
+        <label class="radio"><input type="radio" name="payment" value="upi" checked onchange="showPayment()"> 📱 UPI</label>
+        <label class="radio"><input type="radio" name="payment" value="card" onchange="showPayment()"> 💳 Credit / Debit Card</label>
+        <label class="radio"><input type="radio" name="payment" value="cod" onchange="showPayment()"> 💵 Cash on Delivery</label>
+
+        <div class="pay-box" id="pay-upi">
+          <input type="text" id="upiId" placeholder="Enter UPI ID (example: name@upi)">
+        </div>
+
+        <div class="pay-box" id="pay-card" style="display:none;">
+          <input type="text" id="cardNumber" placeholder="Card Number (16 digits)" maxlength="19">
+          <input type="text" placeholder="Name on Card">
+          <div class="two-col">
+            <input type="text" placeholder="MM/YY" maxlength="5">
+            <input type="password" placeholder="CVV" maxlength="3">
+          </div>
+        </div>
+
+        <div class="pay-box" id="pay-cod" style="display:none;">
+          <p>Pay in cash when your order arrives. 💵</p>
+        </div>
+
+        <button type="submit" class="btn full">Place Order</button>
+        <p class="note">This is a demo project. No real payment is taken.</p>
+      </form>
+
+      <div class="summary">
+        <h3>Your Order</h3>
+        <div id="checkoutSummary"></div>
+        <hr>
+        <p>Subtotal: <b>₹<span id="subtotal">0</span></b></p>
+        <p>Delivery: <b id="delivery">₹0</b></p>
+        <h3>Total: ₹<span id="total">0</span></h3>
+      </div>
+    </div>
+
+    <!-- Shown after order -->
+    <div class="success hidden" id="success">
+      <div class="tick">✅</div>
+      <h2>Order Placed Successfully!</h2>
+      <p>Thank you, <b id="sName"></b>.</p>
+      <p>Order ID: <b id="sId"></b></p>
+      <p>Amount: <b>₹<span id="sTotal"></span></b> | Payment: <b id="sMethod"></b></p>
+      <p>Your flowers and gifts will be delivered soon. 🌸</p>
+      <a href="shop.html" class="btn">Continue Shopping</a>
+    </div>
+  </section>
+
+  <footer id="footer"></footer>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
